@@ -1,0 +1,352 @@
+.communities-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding-bottom: 80px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Header */
+.communities-page-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.communities-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.clubs-count {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.create-header-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.create-header-btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Hero Section */
+.communities-hero {
+  padding: 40px 24px;
+  background: linear-gradient(rgba(29, 155, 240, 0.1), transparent);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.hero-content h2 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.hero-content p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.search-bar-modern {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  padding: 12px 20px;
+  max-width: 600px;
+  transition: border-color 0.2s;
+}
+
+.search-bar-modern:focus-within {
+  border-color: var(--primary);
+  background: var(--background);
+}
+
+.search-bar-modern svg {
+  color: var(--text-secondary);
+  font-size: 18px;
+}
+
+.search-bar-modern input {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  width: 100%;
+  font-size: 15px;
+}
+
+.search-bar-modern input:focus {
+  outline: none;
+}
+
+/* Grid layout */
+.clubs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  padding: 24px;
+}
+
+/* Community Card */
+.club-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.club-card:hover {
+  transform: translateY(-8px);
+  background: var(--glass-bg-hover);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.club-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.club-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(29, 155, 240, 0.3);
+}
+
+.club-info h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.club-info p {
+  font-size: 14px;
+  color: var(--primary);
+  margin: 2px 0 0 0;
+  font-weight: 600;
+}
+
+.club-description {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.club-stats {
+  margin-bottom: 20px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.stat svg {
+  color: var(--primary);
+}
+
+.join-button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 9999px;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.join-button:not(.joined) {
+  background: #9f2424;
+  color: var(--background);
+}
+
+.join-button.joined {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.join-button.joined:hover {
+  background: rgba(135, 255, 71, 0.1);
+  color: #0a0f08;
+  border-color: rgba(44, 250, 12, 0.3);
+}
+
+.join-button.joined:hover::after {
+  content: 'Leave';
+}
+
+/* Creation Section */
+.create-club-section-modern {
+  padding: 40px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.creation-card-glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 40px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+.creation-card-glass h3 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.creation-card-glass p {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.create-btn-modern {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto;
+  transition: transform 0.2s;
+}
+
+.create-btn-modern:hover {
+  transform: scale(1.05);
+}
+
+.creation-form-modern {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.creation-form-modern input,
+.creation-form-modern textarea {
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--text-primary);
+  font-size: 15px;
+  width: 100%;
+}
+
+.creation-form-modern textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.creation-form-modern input:focus,
+.creation-form-modern textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.form-actions-modern {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.submit-btn-modern {
+  flex: 1;
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 9999px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cancel-btn-modern {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 12px;
+  border-radius: 9999px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .hero-content h2 {
+    font-size: 24px;
+  }
+
+  .clubs-grid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .creation-card-glass {
+    padding: 24px;
+  }
+}

@@ -1,0 +1,238 @@
+/* Modern Signup Page Styles - Matching LoginPage */
+:root {
+  --primary-color: #1da1f2;
+  --primary-hover: #1991db;
+  --text-color: #0f1419;
+  --text-secondary: #536471;
+  --background: #fff;
+  --border-color: #e1e8ed;
+  --error-color: #f4212e;
+  --success-color: #00ba7c;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+/* Reset only for register container */
+.register-container * {
+  box-sizing: border-box;
+}
+
+.register-container {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  font-family: var(--font-family);
+  background: linear-gradient(135deg, #1e3c72 0%, #181828 100%);
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.5;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+}
+
+/* Register Box - Glassmorphism */
+.register-box {
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
+  z-index: 1;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.register-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.register-box h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.register-box p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Form Styles */
+.register-box form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.register-box input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 15px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  transition: all 0.2s ease;
+  outline: none;
+  font-family: inherit;
+  margin-bottom: 8px;
+}
+
+.register-box input:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 2px rgba(29, 161, 242, 0.3);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.register-box input:disabled {
+  background-color: rgba(255, 255, 255, 0.03);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.register-box input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+  font-weight: 400;
+}
+
+/* Register Button */
+.register-box button[type="submit"] {
+  width: 100%;
+  background-color: #1da1f2;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.register-box button[type="submit"]:hover {
+  background-color: #1991db;
+}
+
+.register-box button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+.register-box button[type="submit"]:disabled {
+  background-color: #9dd1f8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Alert Messages */
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  width: 100%;
+}
+
+.alert-error {
+  background-color: rgba(244, 33, 46, 0.15);
+  color: #ff6b6b;
+  border: 1px solid rgba(244, 33, 46, 0.3);
+}
+
+/* Footer */
+.login-text {
+  margin-top: 24px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.login-text a {
+  color: #1da1f2;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.login-text a:hover {
+  color: #66b3ff;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .register-box {
+    padding: 32px 24px;
+    border-radius: 16px;
+  }
+  
+  .register-box h2 {
+    font-size: 24px;
+  }
+  
+  .register-box p {
+    font-size: 14px;
+  }
+  
+  .register-box input {
+    padding: 12px 14px;
+  }
+  
+  .register-box button[type="submit"] {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .register-box {
+    min-width: 90vw;
+    padding: 32px 8vw 24px 8vw;
+  }
+}

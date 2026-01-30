@@ -1,0 +1,455 @@
+/* Modern Tweet Modal with Glassmorphism */
+
+.tweet-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tweet-modal-content {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Header */
+.tweet-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.tweet-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+}
+
+.close-btn:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    transform: rotate(90deg);
+}
+
+/* Body */
+.tweet-modal-body {
+    display: flex;
+    gap: 12px;
+}
+
+.user-avatar {
+    flex-shrink: 0;
+}
+
+.user-avatar img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--glass-border);
+    transition: transform 0.2s ease;
+}
+
+.user-avatar img:hover {
+    transform: scale(1.05);
+}
+
+.tweet-input-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tweet-input-area textarea {
+    width: 100%;
+    min-height: 120px;
+    max-height: 300px;
+    border: none;
+    background: transparent;
+    resize: vertical;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    color: var(--text-primary);
+    padding: 8px 0;
+    line-height: 1.5;
+}
+
+.tweet-input-area textarea::placeholder {
+    color: var(--text-dim);
+    font-size: 18px;
+}
+
+.tweet-input-area textarea:focus::placeholder {
+    opacity: 0.5;
+}
+
+/* Media Preview */
+.media-preview-container {
+    position: relative;
+    margin-top: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background-color: var(--surface);
+    max-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.media-preview-container img,
+.media-preview-container video {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    display: block;
+}
+
+.remove-media-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+.remove-media-btn:hover {
+    background-color: #ef4444;
+    transform: scale(1.15) rotate(90deg);
+}
+
+.remove-media-btn:active {
+    transform: scale(0.95);
+}
+
+/* Location and Schedule Tags */
+.location-tag,
+.schedule-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--primary);
+    margin-top: 12px;
+    margin-right: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.location-tag:hover,
+.schedule-info:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(147, 51, 234, 0.15) 100%);
+    transform: translateY(-1px);
+}
+
+.location-tag svg,
+.schedule-info svg {
+    font-size: 14px;
+}
+
+.remove-tag-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    margin-left: 4px;
+    padding: 0 4px;
+    transition: all 0.2s ease;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remove-tag-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+/* Actions Row */
+.tweet-actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.icon-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.icon-actions button {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.icon-actions button:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+    transform: scale(1.1);
+}
+
+.icon-actions button:active {
+    transform: scale(0.95);
+}
+
+.icon-actions button.active {
+    color: var(--primary);
+    background-color: rgba(29, 155, 240, 0.15);
+}
+
+/* Submit Button */
+.tweet-submit-btn {
+    background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+    color: #fff;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(29, 155, 240, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.tweet-submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.tweet-submit-btn:hover::before {
+    left: 100%;
+}
+
+.tweet-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--text-dim);
+    box-shadow: none;
+}
+
+.tweet-submit-btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(29, 155, 240, 0.4);
+}
+
+.tweet-submit-btn:not(:disabled):active {
+    transform: translateY(0);
+}
+
+/* Emoji Picker */
+.emoji-wrapper {
+    position: relative;
+}
+
+.emoji-picker-container {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 1001;
+    animation: scaleIn 0.2s ease;
+}
+
+.emoji-picker-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+/* Character Counter */
+.character-counter {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-right: 12px;
+}
+
+.character-counter.warning {
+    color: #f59e0b;
+}
+
+.character-counter.danger {
+    color: #ef4444;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .tweet-modal-content {
+        width: 95%;
+        max-width: 95%;
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .media-preview-container {
+        max-height: 300px;
+    }
+
+    .media-preview-container img,
+    .media-preview-container video {
+        max-height: 300px;
+    }
+
+    .tweet-input-area textarea {
+        font-size: 15px;
+        min-height: 100px;
+    }
+
+    .icon-actions button {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tweet-modal-content {
+        padding: 16px;
+    }
+
+    .media-preview-container {
+        max-height: 250px;
+    }
+
+    .media-preview-container img,
+    .media-preview-container video {
+        max-height: 250px;
+    }
+
+    .icon-actions {
+        gap: 2px;
+    }
+
+    .icon-actions button {
+        padding: 8px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .tweet-submit-btn {
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+}
